@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-dev
+  labels:
+    env: dev
+    app: frontend
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-parameters
+  namespace: ns-dev
+data:
+  api_url: http://dev-api.company.com
+  kafka_url: svc-dev-kafka:9000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-dev
+  namespace: ns-dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend
+      env: dev
+  template:
+    metadata:
+      labels:
+        app: frontend
+        env: dev
+    spec:
+      containers:
+        - name: container01
+          image: nginx:alpine
+          env:
+            - name: KAFKA_BROKERS_NUM
+              value: "1"
+            - name: API_URL_APP
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-parameters
+                  key: api_url
+            - name: KAFKA_URL_APP
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-parameters
+                  key: kafka_url
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-prd
+  labels:
+    env: prd
+    app: frontend
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-parameters
+  namespace: ns-prd
+data:
+  api_url: http://prd-api.company.com
+  kafka_url: svc-prd-kafka:9000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-prd
+  namespace: ns-prd
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend
+      env: prd
+  template:
+    metadata:
+      labels:
+        app: frontend
+        env: prd
+    spec:
+      containers:
+        - name: container01
+          image: nginx:alpine
+          env:
+            - name: KAFKA_BROKERS_NUM
+              value: "1"
+            - name: API_URL_APP
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-parameters
+                  key: api_url
+            - name: KAFKA_URL_APP
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-parameters
+                  key: kafka_url                  

@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rs-deployment
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: frontend
+      env: stg
+  template:
+    metadata:
+      labels:
+        app: frontend
+        env: stg
+    spec:
+      containers:
+        - name: container01
+          image: nginx:alpine
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: frontend
+    env: stg
+  ports:
+    - port: 3000
+      targetPort: 80
+      protocol: TCP
+      name: port-web

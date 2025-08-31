@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rs-deployment
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: frontend
+      env: stg
+  template:
+    metadata:
+      labels:
+        app: frontend
+        env: stg
+    spec:
+      containers:
+        - name: container01
+          image: python:3.7-alpine
+          command: [
+            "sh",
+            "-c",
+            "echo 'Home' > index.html && python -m http.server 8082"
+          ]

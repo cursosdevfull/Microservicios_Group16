@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rs-pod
+  labels:
+    app: backend
+    env: qa
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: backend
+      env: qa
+  template:
+    metadata:
+      labels:
+        app: backend
+        env: qa
+    spec:
+      containers:
+        - name: container01
+          image: python:3.7-alpine
+          command: [
+            "sh",
+            "-c",
+            "echo 'pagina home' > index.html && python -m http.server 8082"
+          ]

@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-dev
+  labels:
+    env: dev
+    app: frontend
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-prd
+  labels:
+    env: prd
+    app: frontend
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-dev
+  namespace: ns-dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend
+      env: dev
+  template:
+    metadata:
+      labels:
+        app: frontend
+        env: dev
+    spec:
+      containers:
+        - name: container01
+          image: nginx:alpine    
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-prd
+  namespace: ns-prd
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: frontend
+      env: prd
+  template:
+    metadata:
+      labels:
+        app: frontend
+        env: prd
+    spec:
+      containers:
+        - name: container01
+          image: nginx:alpine            
